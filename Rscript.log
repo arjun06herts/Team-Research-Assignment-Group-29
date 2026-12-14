@@ -1,0 +1,77 @@
+Dataset dimensions:
+[1] 16000    10
+
+Original column names:
+ [1] "Student_ID"                "Age"                      
+ [3] "Gender"                    "Education_Level"          
+ [5] "Daily_Social_Media_Hours"  "Daily_AI_Tool_Usage_Hours"
+ [7] "Sleep_Hours"               "Physical_Activity_Hours"  
+ [9] "Mental_Health_Score"       "Physical_Health_Score"    
+
+Dataset structure:
+'data.frame':	16000 obs. of  10 variables:
+ $ Student_ID        : chr  "STU_00001" "STU_00002" "STU_00003" "STU_00004" ...
+ $ Age               : int  19 16 25 23 20 25 17 19 22 15 ...
+ $ Gender            : chr  "Male" "Non-binary" "Male" "Male" ...
+ $ Education         : chr  "College" "High School" "University" "University" ...
+ $ Social_Media_Hours: num  5.32 5.21 3.61 2.93 6.52 6.04 1.98 3.42 7.85 6.96 ...
+ $ AI_Tool_Hours     : num  1.21 3.89 2.65 1.43 1.64 3.67 1.66 5.1 0.7 1.6 ...
+ $ Sleep_Hours       : num  7.3 7.81 6.34 6.12 5.23 6.4 7.03 4.82 7.12 5.78 ...
+ $ Physical_Activity : num  1.41 2.48 0.06 1.37 1.14 0 4.44 0 0.4 1.67 ...
+ $ Mental_Health     : num  74.1 76.1 65 74.7 67.7 ...
+ $ Physical_Health   : num  98.9 89.9 76.8 87.4 88 ...
+
+Missing values in each column:
+        Student_ID                Age             Gender          Education 
+                 0                  0                  0                  0 
+Social_Media_Hours      AI_Tool_Hours        Sleep_Hours  Physical_Activity 
+                 0                  0                  0                  0 
+     Mental_Health    Physical_Health 
+                 0                  0 
+
+Total missing values:
+[1] 0
+
+Rows after removing missing values:
+[1] 16000
+
+Number of duplicate rows:
+[1] 0
+
+Rows after removing duplicates:
+[1] 16000
+
+Skewness of Mental_Health: -0.68 
+Skewness of Social_Media_Hours: 0.16 
+
+Shapiro-Wilk normality test for Mental_Health (sample n = 5000):
+
+	Shapiro-Wilk normality test
+
+data:  sample(data_clean$Mental_Health, 5000)
+W = 0.96803, p-value < 2.2e-16
+
+
+Shapiro-Wilk normality test for Social_Media_Hours (sample n = 5000):
+
+	Shapiro-Wilk normality test
+
+data:  sample(data_clean$Social_Media_Hours, 5000)
+W = 0.99151, p-value < 2.2e-16
+
+
+Spearman correlation test: Social Media Hours vs Mental Health
+
+	Spearman's rank correlation rho
+
+data:  data_clean$Mental_Health and data_clean$Social_Media_Hours
+S = 9.5277e+11, p-value < 2.2e-16
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+-0.3956577 
+
+
+Linear trendline coefficients (descriptive):
+       (Intercept) Social_Media_Hours 
+             79.54              -1.55 
